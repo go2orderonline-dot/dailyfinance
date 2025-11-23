@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>డైలీ ఫైనాన్స్ మేనేజర్</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --light: #f8fafc;
+      --dark: #0f172a;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --border: #cbd5e1;
+      --shadow: 0 4px 12px rgba(0,0,0,0.06);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      font-family: 'Noto Sans Telugu', sans-serif;
+      color: var(--dark);
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .msg {
+      padding: 14px;
+      border-radius: 10px;
+      margin-top: 16px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+    }
+
+    .msg.show {
+      display: block;
+    }
+
+    .success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead {
+      background: var(--primary);
+      color: white;
+    }
+
+    thead th {
+      font-weight: 600;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .status-overdue {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .status-warning {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .status-paid {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    #loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .card {
+        padding: 18px;
+      }
+      h2 {
+        font-size: 1.3rem;
+      }
+      th, td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1><i class="fas fa-coins"></i> డైలీ ఫైనాన్స్ మేనేజర్</h1>
+    <p>కస్టమర్ ల ఆర్థిక వివరాలను నిర్వహించండి</p>
+  </header>
+
+  <div class="card">
+    <h2><i class="fas fa-plus-circle"></i> కొత్త రికార్డ్ జోడించండి</h2>
+    <form id="financeForm">
+      <input type="text" id="CustomerName" placeholder="కస్టమర్ పేరు" required>
+      <input type="text" id="IDNumber" placeholder="ID నంబర్" required>
+      <input type="number" id="Amount" placeholder="మొత్తం (₹)" required min="0">
+      <input type="date" id="GivingDate" required>
+      <input type="date" id="ClosingDate" required>
+      <input type="number" id="PaidAmount" placeholder="చెల్లించిన మొత్తం (₹)" value="0" min="0" required>
+      <input type="number" id="RemainAmount" placeholder="మిగిలిన మొత్తం" readonly>
+      <button type="submit"><i class="fas fa-save"></i> Google Sheet లోకి సేవ్ చేయి</button>
+    </form>
+    <div id="formMessage" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2><i class="fas fa-table"></i> అన్ని రికార్డులు</h2>
+    <div id="loading">
+      <i class="fas fa-spinner fa-spin"></i> డేటా లోడవుతోంది...
+    </div>
+    <table id="financeTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>కస్టమర్</th>
+          <th>ID</th>
+          <th>మొత్తం</th>
+          <th>ఇచ్చిన తేదీ</th>
+          <th>ముగింపు తేదీ</th>
+          <th>మిగిలిన రోజులు</th>
+          <th>మిగిలిన మొత్తం</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="https://unpkg.com/tabletop@1.6.2/dist/tabletop.min.js"></script>
+<script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwGaRe7NRnD5q7kH-FVqw-IwbdVjrZMRUmHWWz5HKhgNI-kIhmC-TLGhoSnMusBDPM3/exec";
+
+// Auto calculate RemainAmount
+document.getElementById("Amount").addEventListener("input", calcRemain);
+document.getElementById("PaidAmount").addEventListener("input", calcRemain);
+
+function calcRemain() {
+  const a = parseFloat(document.getElementById("Amount").value) || 0;
+  const p = parseFloat(document.getElementById("PaidAmount").value) || 0;
+  document.getElementById("RemainAmount").value = a - p;
+}
+
+// Form submit
+document.getElementById("financeForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('formMessage');
+  msg.classList.remove("show");
+
+  const data = {
+    CustomerName: document.getElementById("CustomerName").value,
+    IDNumber: document.getElementById("IDNumber").value,
+    Amount: document.getElementById("Amount").value,
+    GivingDate: document.getElementById("GivingDate").value,
+    ClosingDate: document.getElementById("ClosingDate").value,
+    PaidAmount: document.getElementById("PaidAmount").value,
+    RemainAmount: document.getElementById("RemainAmount").value,
+  };
+
+  try {
+    const response = await fetch(WEB_APP_URL, {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams(data)
+    });
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      msg.textContent = "✔ డేటా విజయవంతంగా Google Sheet లోకి సేవ్ అయ్యింది!";
+      msg.className = "msg success show";
+      document.getElementById("financeForm").reset();
+      document.getElementById("RemainAmount").value = "";
+      loadSheetData();
+      setTimeout(() => msg.classList.remove("show"), 5000);
+    } else {
+      throw new Error("Unexpected response");
+    }
+
+  } catch (error) {
+    msg.textContent = "❌ సేవ్ చేయడంలో విఫలమైంది. దయచేసి ఇంటర్నెట్ తనిఖీ చేయండి.";
+    msg.className = "msg error show";
+  }
+});
+
+// Load data
+function loadSheetData() {
+  document.getElementById("loading").style.display = "flex";
+  document.getElementById("financeTable").style.display = "none";
+
+  Tabletop.init({
+    key: "1tIwjT1P4CG9NsWXzwJALGgUeXqaXtSSBAkynrh7jq1o",
+    simpleSheet: true,
+    callback: function(data) {
+      document.getElementById("loading").style.display = "none";
+      document.getElementById("financeTable").style.display = "table";
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      const today = new Date();
+      data.forEach(row => {
+        const cd = new Date(row.ClosingDate);
+        const days = Math.ceil((cd - today) / (1000 * 60 * 60 * 24));
+        let daysText = days > 0 ? `${days} రోజులు` : "గడువు దాటింది";
+        let daysClass = days <= 0 ? "status-overdue" : (days <= 7 ? "status-warning" : "");
+
+        const remain = parseFloat(row.RemainAmount) || 0;
+        let remainClass = remain > 0 ? "status-overdue" : (remain < 0 ? "status-paid" : "status-paid");
+
+        tbody.innerHTML += `
+          <tr>
+            <td>${row.CustomerName || "—"}</td>
+            <td>${row.IDNumber || "—"}</td>
+            <td>₹${Number(row.Amount).toLocaleString("en-IN")}</td>
+            <td>${formatDate(row.GivingDate)}</td>
+            <td>${formatDate(row.ClosingDate)}</td>
+            <td class="${daysClass}">${daysText}</td>
+            <td class="${remainClass}">₹${Math.abs(remain).toLocaleString("en-IN")}</td>
+          </tr>
+        `;
+      });
+    }
+  });
+}
+
+function formatDate(s) {
+  if (!s) return "—";
+  const d = new Date(s);
+  return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`;
+}
+
+document.addEventListener("DOMContentLoaded", loadSheetData);
+</script>
+
+</body>
+</html>
